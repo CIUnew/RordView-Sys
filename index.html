@@ -23,11 +23,40 @@ display:block;
 
 }
 
+#ui-panel{
+position:absolute;
+top:12px;
+left:12px;
+display:flex;
+gap:8px;
+background:rgba(0,0,0,0.45);
+padding:10px;
+border-radius:10px;
+font-family:sans-serif;
+}
+
+#ui-panel button{
+background:#ffffffcc;
+border:1px solid #888;
+border-radius:6px;
+padding:6px 12px;
+color:#111;
+cursor:pointer;
+}
+
+#ui-panel button.active{
+background:#3090ff;
+color:#fff;
+border-color:#2070dd;
+}
+
 </style>
 
 </head>
 
 <body>
+
+<div id="ui-panel"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 

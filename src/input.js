@@ -42,17 +42,11 @@ move(e){
 
 if(!this.dragging)return
 
+const deltaX = e.clientX - this.prevX
+this.controller.scrollX += deltaX * 2.5
 
-this.controller.lon+=
-(e.clientX-this.prevX)*0.07
-
-
-this.controller.lat-=
-(e.clientY-this.prevY)*0.05
-
-
-this.prevX=e.clientX
-this.prevY=e.clientY
+this.prevX = e.clientX
+this.prevY = e.clientY
 
 }
 
