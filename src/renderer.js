@@ -25,19 +25,16 @@ this.camera.bottom = -viewHeight / 2
 this.camera.updateProjectionMatrix()
 }
 
-loadPanorama(path){
+loadPanorama(path,onLoad){
 
 if(this.mesh){
-
 this.scene.remove(this.mesh)
-
 }
 
 const loader =
 new THREE.TextureLoader()
 
 loader.load(path,(texture)=>{
-
 texture.colorSpace =
 THREE.SRGBColorSpace
 
@@ -77,6 +74,10 @@ this.mesh.position.set(0,0,0)
 this.scene.add(this.mesh)
 
 this.fitCameraToTile(imageWidth, imageHeight)
+if(typeof onLoad === 'function'){
+const wrapWidth = imageWidth * repeatX
+onLoad({imageWidth,imageHeight,repeatX,wrapWidth})
+}
 
 })
 
